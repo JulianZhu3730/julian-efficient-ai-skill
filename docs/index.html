@@ -3,63 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julian-高效AI-skill · 39 个小技能</title>
+<title>JulianZhu3730/julian-efficient-ai-skill · Julian-高效AI-skill</title>
 <style>
-:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#2f81f7}
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2128;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--acc:#2f81f7;--green:#238636}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif}
-.wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
-.hero{border:1px solid var(--line);border-radius:16px;padding:34px 22px;text-align:center;background:linear-gradient(120deg,#0f172a,#1d4ed8,#0f766e);background-size:220% 220%;animation:flow 9s ease infinite}
-@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.hero h1{margin:0;font-size:clamp(25px,5.2vw,40px);line-height:1.35;letter-spacing:.5px}
-.hero .repo{margin:0 0 12px;color:#bfdbfe;font-size:14px;letter-spacing:3px}
-.hero p{margin:10px 0 0;color:#dbeafe}
-#rot{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#93c5fd;min-height:26px;margin-top:14px;font-size:19px;transition:opacity .35s}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 14px;transition:all .22s}
-button:hover{transform:translateY(-1px);border-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Helvetica,Arial,sans-serif;font-size:15px}
+a{color:var(--acc);text-decoration:none}
+button{font:inherit;cursor:pointer;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 12px;transition:all .2s}
+button:hover{border-color:#8b949e;transform:translateY(-1px)}
 button:active{transform:scale(.96)}
-button.on{color:#fff;border-color:transparent}
-input{font:inherit;flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 15px;outline:none;transition:border-color .2s}
-input:focus{border-color:var(--acc)}
-.count{color:var(--mut);font-size:13px;margin:4px 2px 12px}
-.row{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:9px;overflow:hidden;opacity:0;transform:translateY(10px);animation:in .45s forwards;transition:border-color .25s,box-shadow .25s}
+code{background:rgba(110,118,129,.25);border-radius:6px;padding:2px 7px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.topbar{background:#010409;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:14px;align-items:center;font-size:14px}
+.topbar .logo{width:32px;height:32px;border-radius:50%;background:#e6edf3;color:#0d1117;display:flex;align-items:center;justify-content:center;font-weight:800}
+.topbar .search{border:1px solid var(--line);border-radius:6px;color:var(--mut);padding:5px 12px;min-width:220px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+.repohead{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.repohead h1{font-size:20px;font-weight:400;margin:0}
+.repohead h1 b{font-weight:700}
+.pub{border:1px solid var(--line);color:var(--mut);border-radius:999px;font-size:12px;padding:1px 8px}
+.headbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.headbtns .n{background:rgba(110,118,129,.25);border-radius:999px;padding:0 7px;margin-left:5px;font-size:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 18px;overflow-x:auto}
+.tabs span{padding:8px 14px;color:var(--txt);white-space:nowrap}
+.tabs span.on{border-bottom:2px solid #f78166;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.branchrow{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.codewrap{margin-left:auto;position:relative}
+#codeBtn{background:var(--green);border-color:rgba(240,246,252,.1);color:#fff;font-weight:700;padding:6px 16px}
+.clonebox{display:none;position:absolute;right:0;top:42px;width:min(430px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;z-index:5;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+.clonebox.show{display:block;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.clonebox p{margin:0 0 10px;color:var(--mut);font-size:13px;line-height:1.6}
+.clonerow{display:flex;gap:8px}
+.clonerow input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--txt);padding:7px 10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.copy.ok{background:#16a34a!important;color:#fff!important;border-color:transparent!important}
+.hero{border:1px solid var(--line);border-radius:16px;padding:36px 22px;text-align:center;background:linear-gradient(120deg,#0f172a,#1d4ed8,#0f766e);background-size:220% 220%;animation:flow 9s ease infinite}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero .repo{margin:0 0 12px;color:#bfdbfe;font-size:14px;letter-spacing:3px}
+.hero h2{margin:0;font-size:clamp(24px,4.6vw,38px);line-height:1.35}
+.hero p.sub{margin:10px 0 0;color:#dbeafe}
+#rot{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#93c5fd;min-height:28px;margin-top:16px;font-size:19px;transition:opacity .35s}
+.cursor{color:#facc15;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 22px}
+.badge{display:inline-flex;border-radius:5px;overflow:hidden;font-size:12.5px;font-weight:700;color:#fff}
+.badge i{font-style:normal;background:#374151;padding:4px 9px}
+.badge b{padding:4px 9px}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:22px;overflow:hidden}
+.box>h3{margin:0;padding:13px 16px;font-size:15px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.frow{display:flex;gap:10px;align-items:center;padding:9px 16px;border-bottom:1px solid rgba(48,54,61,.6);cursor:pointer;transition:background .18s}
+.frow:last-child{border-bottom:none}
+.frow:hover{background:rgba(47,129,247,.08)}
+.frow .ic{color:#7ee787;width:20px;text-align:center}
+.frow .fn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;min-width:170px}
+.frow .fn.dir{color:var(--acc);font-weight:700}
+.frow .note{color:var(--mut);font-size:13px}
+.frow .arr{margin-left:auto;color:var(--mut);transition:transform .3s}
+.frow.open .arr{transform:rotate(90deg);color:var(--acc)}
+.fkids{max-height:0;overflow:hidden;transition:max-height .38s ease;background:rgba(1,4,9,.35)}
+.fkids .frow{padding-left:48px;cursor:default}
+.readme{padding:6px 22px 20px;line-height:1.75}
+.readme h2{border-bottom:1px solid var(--line);padding-bottom:8px}
+.readme details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:rgba(1,4,9,.25)}
+.readme summary{cursor:pointer;padding:11px 14px;font-weight:700}
+.readme details details{margin:10px 14px}
+.readme details details summary{font-weight:400}
+.readme .inner{padding:0 16px 12px;color:#c9d1d9}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 16px 4px;align-items:center}
+.bar button{border-radius:999px;padding:6px 14px}
+.bar button.on{color:#fff;border-color:transparent}
+.bar input{flex:1;min-width:170px;background:var(--bg);border:1px solid var(--line);border-radius:999px;color:var(--txt);padding:8px 15px;font:inherit;outline:none}
+.bar input:focus{border-color:var(--acc)}
+.count{color:var(--mut);font-size:13px;margin:8px 16px 12px}
+#list{padding:0 16px 16px}
+.row{border:1px solid var(--line);border-radius:12px;background:var(--bg);margin-bottom:9px;overflow:hidden;opacity:0;transform:translateY(10px);animation:in .45s forwards;transition:border-color .25s,box-shadow .25s}
 @keyframes in{to{opacity:1;transform:none}}
-.row:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.row:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .row.open{border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
-.head{display:flex;gap:10px;align-items:center;padding:13px 15px;cursor:pointer;user-select:none}
-.head:active{background:rgba(47,129,247,.12)}
-.name{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}
-.tag{font-size:12px;border-radius:999px;padding:2px 9px;color:#fff;white-space:nowrap;transition:filter .2s}
+.head{display:flex;gap:10px;align-items:center;padding:13px 15px;cursor:pointer;user-select:none;flex-wrap:wrap}
+.name{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.tag{font-size:12px;border-radius:999px;padding:2px 9px;color:#fff;white-space:nowrap}
 .tag.inv{background:#374151;color:#d1d5db}
 .arrow{margin-left:auto;color:var(--mut);transition:transform .3s}
 .row.open .arrow{transform:rotate(90deg);color:var(--acc)}
 .body{max-height:0;opacity:0;overflow:hidden;transition:max-height .38s ease,opacity .3s}
-.row.open .body{max-height:220px;opacity:1}
-.body div{padding:0 15px 15px;color:#c9d1d9;line-height:1.65}
-code{background:rgba(110,118,129,.25);border-radius:6px;padding:2px 7px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
-.copy{margin-left:8px;padding:3px 10px;font-size:12px}
-.copy.ok{background:#16a34a;color:#fff;border-color:transparent}
-.foot{color:var(--mut);font-size:13px;line-height:1.7;margin-top:26px}
+.row.open .body{max-height:240px;opacity:1}
+.body>div{padding:0 15px 15px;color:#c9d1d9;line-height:1.65}
+.body .copy{margin-left:8px;padding:3px 10px;font-size:12px}
+.side h3{font-size:16px;margin:0 0 10px}
+.side p{color:#c9d1d9;line-height:1.7;margin:0 0 14px}
+.langbar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:8px 0}
+.langbar i{display:block}
+.langlist{list-style:none;padding:0;margin:0;color:var(--mut);font-size:13px;line-height:2}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.foot{color:var(--mut);font-size:13px;line-height:1.7;margin-top:8px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.headbtns{margin-left:0}.frow .fn{min-width:130px}.topbar .search{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.row{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="topbar"><span class="logo">J</span><b>JulianZhu3730</b><span class="search">搜索或跳转到…</span><span style="margin-left:auto;color:var(--mut)">Pull requests&nbsp;&nbsp;Issues</span></div>
 <div class="wrap">
-<header class="hero"><p class="repo">julian-efficient-ai-skill</p><h1>让 AI 先问清、再动手，写出能跑、不烂尾的代码</h1><p>Julian-高效AI-skill · 39 个小技能，干活前先想清楚，干完自己审一遍</p><div id="rot">/grill-me</div></header>
+<header class="repohead">
+<h1><a href="https://github.com/JulianZhu3730">JulianZhu3730</a> / <b><a href="https://github.com/JulianZhu3730/julian-efficient-ai-skill">julian-efficient-ai-skill</a></b></h1>
+<span class="pub">Public</span>
+<div class="headbtns"><button>👁 Watch<span class="n">0</span></button><button>⑂ Fork<span class="n">0</span></button><button>☆ Star<span class="n">0</span></button></div>
+</header>
+<nav class="tabs"><span class="on">&lt;/&gt; Code</span><span>Issues</span><span>Pull requests</span><span>Actions</span><span>Projects</span><span>Wiki</span><span>Settings</span></nav>
+<div class="grid">
+<main>
+<div class="branchrow"><button>⑂ main ▾</button><span style="color:var(--mut);font-size:13px">39 个小技能，点开慢慢看</span>
+<div class="codewrap"><button id="codeBtn">&lt;/&gt; Code ▾</button>
+<div class="clonebox" id="cloneBox"><b>克隆这个仓库</b><p>复制下面地址，在终端里敲 git clone 加上它，就把整套技能拉到本地了。</p>
+<div class="clonerow"><input id="cloneUrl" readonly value="https://github.com/JulianZhu3730/julian-efficient-ai-skill.git"><button class="copy" id="cloneCopy">复制</button></div></div></div></div>
+
+<section class="hero"><p class="repo">julian-efficient-ai-skill</p><h2>让 AI 先问清、再动手，写出能跑、不烂尾的代码</h2><p class="sub">Julian-高效AI-skill · 39 个小技能，干活前先想清楚，干完自己审一遍</p><div id="rot">/grill-me <span class="cursor">▌</span></div></section>
+<div class="badges">
+<span class="badge"><i>julian-efficient-ai-skill</i><b style="background:#2563eb">39</b></span>
+<span class="badge"><i>engineering</i><b style="background:#2563eb">20</b></span>
+<span class="badge"><i>productivity</i><b style="background:#16a34a">7</b></span>
+<span class="badge"><i>misc</i><b style="background:#ea580c">3</b></span>
+<span class="badge"><i>in-progress</i><b style="background:#9333ea">9</b></span>
+</div>
+
+<section class="box"><h3>📁 仓库里都有啥（点文件夹展开）</h3><div id="files"></div></section>
+
+<section class="box"><h3>📖 README.md</h3><div class="readme">
+<h2>Julian-高效AI-skill</h2>
+<p><code>julian-efficient-ai-skill</code> · 让 AI 先问清、再动手，写出能跑、不烂尾的代码。</p>
+<p>这是一套给 AI 编程助手用的小技能，一共 39 个。每个都不大，干一件事，互相能配合，换哪个模型都能用，不喜欢哪条规矩自己改就行。</p>
+<p>为什么要这玩意儿？用 AI 写代码最常见的翻车就四种：</p>
+<ol>
+<li><b>它没做对你要的。</b>你自己其实也没完全想清楚。解法是动手前先被盘问一轮，把含糊的地方问出来。</li>
+<li><b>它话太多。</b>你俩说的不是一种话。解法是把项目里的叫法统一记下来，它以后用词就准了，废话也少了。</li>
+<li><b>代码跑不通。</b>解法是小步走：先写测试、再写代码、查 bug 按流程来，别靠猜。</li>
+<li><b>代码越写越烂。</b>解法是天天收拾一点：模块做深、定期扫一遍哪里该整。</li>
+</ol>
+<p>调用分两种，记住就行：<b>你手动喊的</b>（敲 <code>/技能名</code>，负责带节奏）和<b>你或 AI 都能触发的</b>（装着干活的本事）。前者可以喊后者，反过来不行。</p>
+<h3>怎么装</h3>
+<p>两种装法，<b>选一种就行，两个都装每个技能会出现两遍</b>：插件装法省心会自己更新；拷贝装法文件在你手里随便改。装完在每个仓库里跑一次 <code>/setup-skills</code>，告诉它任务单放哪、标签怎么打、文档存哪。就这一次，之后开干。</p>
+<h3>都有啥（点开看）</h3>
+<div id="readmeSkills"></div>
+<h3>说句实在的</h3>
+<p>engineering 和 productivity 是正经能用的；misc 是顺手小工具；in-progress 还没做完，看看就行，别指望它。不想搞这么全，就挑几个顺手的单独用，grill-me、handoff、tdd、code-review 先试这四个。</p>
+</div></section>
+
+<section class="box"><h3>🧩 技能目录（能搜、能筛、点开有动画）</h3>
 <div class="bar" id="cats"></div>
 <div class="bar" id="invs"><input id="q" type="search" placeholder="搜技能名或关键词…"></div>
 <p class="count" id="count"></p>
-<main id="list"></main>
-<p class="foot">两种装法选一种就行，两个都装技能会重复：插件装法会自己更新；拷贝装法文件在你手里随便改。装完在每个仓库跑一次 <code>/setup-skills</code> 就能开干。misc 是顺手小工具，in-progress 还没做完，看看就行。</p>
+<div id="list"></div></section>
+<p class="foot">两种装法选一种就行，两个都装技能会重复。装完在每个仓库跑一次 <code>/setup-skills</code> 就能开干。misc 是顺手小工具，in-progress 还没做完，看看就行。</p>
+</main>
+<aside class="side">
+<h3>About</h3>
+<p>Julian-高效AI-skill：让 AI 先问清、再动手，写出能跑、不烂尾的代码。39 个小技能，工程开发 20、日常效率 7、杂项 3、实验中 9。</p>
+<p><a href="https://julianzhu3730.github.io/julian-efficient-ai-skill/">julianzhu3730.github.io/julian-efficient-ai-skill</a></p>
+<h3>Languages</h3>
+<div class="langbar"><i style="background:#083fa1;width:82%"></i><i style="background:#cb171e;width:10%"></i><i style="background:#89e051;width:5%"></i><i style="background:#f1e05a;width:3%"></i></div>
+<ul class="langlist">
+<li><span class="dot" style="background:#083fa1"></span>Markdown 82%</li>
+<li><span class="dot" style="background:#cb171e"></span>YAML 10%</li>
+<li><span class="dot" style="background:#89e051"></span>Shell 5%</li>
+<li><span class="dot" style="background:#f1e05a"></span>JavaScript 3%</li>
+</ul>
+</aside>
+</div>
 </div>
 <script>
 var CATS=[{"key": "engineering", "zh": "工程开发", "note": "真写代码时用的那套，20 个", "color": "#2563eb"}, {"key": "productivity", "zh": "日常效率", "note": "不写代码也用得上，7 个", "color": "#16a34a"}, {"key": "misc", "zh": "杂项", "note": "顺手的小工具，3 个，不在推荐名单里", "color": "#ea580c"}, {"key": "in-progress", "zh": "还没做完", "note": "实验中的 9 个，先看看，别当正式的用", "color": "#9333ea"}], DATA=[{"name": "ask-julian", "cat": "engineering", "inv": "user", "desc": "不知道该用哪个技能、走哪条路？先问它，它帮你指路。", "ex": "/ask-julian 我想给老项目加个新功能，先干啥？"}, {"name": "grill-with-docs", "cat": "engineering", "inv": "user", "desc": "动手前先被它盘问一轮，顺手把项目里的黑话和关键决定都记下来，省得以后猜。", "ex": "/grill-with-docs 我想重构支付模块，你先问清楚再说"}, {"name": "triage", "cat": "engineering", "inv": "user", "desc": "一堆 issue 乱糟糟的？它帮你挨个分好类、标好状态，该谁处理一目了然。", "ex": "/triage 把这批新 issue 过一遍"}, {"name": "improve-codebase-architecture", "cat": "engineering", "inv": "user", "desc": "隔几天让它扫一遍代码，哪里越写越烂、哪里值得深挖，它出个图给你看，你挑一个它陪你聊透。", "ex": "/improve-codebase-architecture 扫一下这个仓库"}, {"name": "setup-skills", "cat": "engineering", "inv": "user", "desc": "每个新仓库先跑一次：告诉它你的任务单放哪、标签怎么打、文档存哪，后面就不用反复交代了。", "ex": "/setup-skills"}, {"name": "to-spec", "cat": "engineering", "inv": "user", "desc": "聊了半天想法？它直接把对话整理成一份能干活的规格，不再追问你。", "ex": "/to-spec 把刚才聊的整理成规格"}, {"name": "to-tickets", "cat": "engineering", "inv": "user", "desc": "把大活儿拆成一张张小票，谁等谁、谁先谁后都标清楚，照着干就行。", "ex": "/to-tickets 把这份规格拆成票"}, {"name": "implement", "cat": "engineering", "inv": "user", "desc": "拿着规格或小票直接开干：先写测试再写代码，最后自己审一遍才提交。", "ex": "/implement 干这张票"}, {"name": "implement-spec", "cat": "engineering", "inv": "user", "desc": "整份规格一次干完：拆成任务图，多路并行推进，最后合并收尾。", "ex": "/implement-spec 按这份规格全做完"}, {"name": "wayfinder", "cat": "engineering", "inv": "user", "desc": "活儿大到一眼看不到头？它先画张地图，把要拍板的点一个个列出来，逐个解决。", "ex": "/wayfinder 这个大项目先帮我摸清路"}, {"name": "retro", "cat": "engineering", "inv": "user", "desc": "干完一轮复盘一下：哪里别扭、哪里能改，按严重程度排好给你。", "ex": "/retro 复盘一下这周的开发"}, {"name": "prototype", "cat": "engineering", "inv": "model", "desc": "拿不准的设计先做个一次性小样看看：要么单页验证逻辑，要么几个界面版本来回切换比。", "ex": "先做个原型看看这个交互行不行"}, {"name": "diagnosing-bugs", "cat": "engineering", "inv": "model", "desc": "查 bug 不靠猜：先复现、再缩小范围、提假设、验证，一步步来。", "ex": "这个 bug 老复现，帮我系统查一下"}, {"name": "research", "cat": "engineering", "inv": "model", "desc": "要查资料时它去翻靠谱的一手来源，整理成带出处的笔记，你不用盯着。", "ex": "帮我调研一下这个方案，写成带出处的笔记"}, {"name": "tdd", "cat": "engineering", "inv": "model", "desc": "先写个会失败的测试，再写代码让它过，然后收拾干净。一小步一小步来，不贪多。", "ex": "用 TDD 做这个功能"}, {"name": "domain-modeling", "cat": "engineering", "inv": "model", "desc": "把项目里的概念和叫法捋顺：同一个东西别有三个名字，边界情况提前想清楚。", "ex": "帮我把这几个概念的定义对齐"}, {"name": "codebase-design", "cat": "engineering", "inv": "model", "desc": "教它怎么把模块做「深」：外面接口简单，里面把复杂事都包住，以后好改。", "ex": "这个模块该怎么拆才不烂"}, {"name": "code-review", "cat": "engineering", "inv": "model", "desc": "审代码分两路并行：一条看写得规不规范，一条看做的是不是你要的，互不干扰。", "ex": "审一下这次改动"}, {"name": "pr", "cat": "engineering", "inv": "model", "desc": "PR 说明怎么写才让人一眼看懂：改了啥、前后对比、合并有多危险，都说清。", "ex": "帮我写这个 PR 的说明"}, {"name": "wizard", "cat": "engineering", "inv": "model", "desc": "有些步骤只能人来做（开账号、填密钥、点后台），它生成个向导一步步带你走。", "ex": "给我个向导，带我把 CI 密钥配好"}, {"name": "grill-me", "cat": "productivity", "inv": "user", "desc": "不写代码也能用：有个计划或想法，先被它盘问到每个角落都想清楚。", "ex": "/grill-me 我想做个新产品，你盘问我"}, {"name": "handoff", "cat": "productivity", "inv": "user", "desc": "聊到一半要换人或换会话？它把上下文压成交接文档，下一个接着干不丢事。", "ex": "/handoff 整理一份交接"}, {"name": "teach", "cat": "productivity", "inv": "user", "desc": "想学个新东西，它分多次慢慢教，当前文件夹就是你的练习本，进度都记着。", "ex": "/teach 教我 Rust 基础"}, {"name": "to-questionnaire", "cat": "productivity", "inv": "user", "desc": "有个决定你自己拍不了？它做成一份问卷发给能拍板的人，对方有空慢慢填。", "ex": "/to-questionnaire 把这个决定做成问卷"}, {"name": "wait-what", "cat": "productivity", "inv": "user", "desc": "它说的话你没听懂？敲这个，它换成大白话、按你熟悉的叫法重新讲。", "ex": "/wait-what"}, {"name": "grilling", "cat": "productivity", "inv": "model", "desc": "盘问的底层本事：好几个技能都靠它把问题问透，你也可以直接让它用。", "ex": "先盘问我，把需求问透"}, {"name": "writing-for-agents", "cat": "productivity", "inv": "model", "desc": "给 AI 写文档有讲究：技能说明、项目规则怎么写它才真看得懂，这里有门道。", "ex": "帮我把这份技能说明改得让 AI 看得懂"}, {"name": "git-guardrails-claude-code", "cat": "misc", "inv": "na", "desc": "给 Claude Code 加道护栏，危险的 git 操作先拦一下，防手滑。", "ex": "给这个项目加上 git 护栏"}, {"name": "migrate-to-shoehorn", "cat": "misc", "inv": "na", "desc": "把测试里的类型硬转写法换成 shoehorn，测试代码干净点。", "ex": "把测试里的 as 断言迁到 shoehorn"}, {"name": "scaffold-exercises", "cat": "misc", "inv": "na", "desc": "搭练习题的架子：题目、答案、说明的目录结构一次生成。", "ex": "帮我搭一套练习题结构"}, {"name": "chief-of-staff", "cat": "in-progress", "inv": "na", "desc": "还没做完的：想当你的参谋长，帮你盯着一堆事、排优先级。", "ex": "（未完成，先别用）"}, {"name": "claude-handoff", "cat": "in-progress", "inv": "na", "desc": "还没做完的：Claude 会话之间的交接，思路和 handoff 接近。", "ex": "（未完成，先别用）"}, {"name": "loop-me", "cat": "in-progress", "inv": "na", "desc": "还没做完的：让它循环盯着某件事、反复推进的实验。", "ex": "（未完成，先别用）"}, {"name": "perfect-docs", "cat": "in-progress", "inv": "na", "desc": "还没做完的：把文档打磨到挑不出毛病的实验。", "ex": "（未完成，先别用）"}, {"name": "setup-ts-deep-modules", "cat": "in-progress", "inv": "na", "desc": "还没做完的：给 TypeScript 项目搭深模块结构的配置。", "ex": "（未完成，先别用）"}, {"name": "software-factory", "cat": "in-progress", "inv": "na", "desc": "还没做完的：把开发流程做成流水线工厂的实验。", "ex": "（未完成，先别用）"}, {"name": "writing-beats", "cat": "in-progress", "inv": "na", "desc": "还没做完的：写作时把节奏和拍子排好的实验。", "ex": "（未完成，先别用）"}, {"name": "writing-fragments", "cat": "in-progress", "inv": "na", "desc": "还没做完的：把零碎想法拼成文章的实验。", "ex": "（未完成，先别用）"}, {"name": "writing-shape", "cat": "in-progress", "inv": "na", "desc": "还没做完的：先定文章的形状结构再填内容的实验。", "ex": "（未完成，先别用）"}];
+var FILES=[
+[".claude-plugin","插件清单，装插件时读它",["plugin.json","marketplace.json"]],
+[".github","Issue 模板这些",["ISSUE_TEMPLATE"]],
+["assets","横幅和徽章图",["banner.svg","badge-skills.svg","badge-engineering.svg","badge-productivity.svg","badge-misc.svg","badge-in-progress.svg"]],
+["docs","技能说明页，还有你正在看的这个页面",["index.html","engineering","productivity","agents"]],
+["skills","39 个技能本体都在这",["engineering（20 个）","productivity（7 个）","misc（3 个）","in-progress（9 个）","deprecated"]],
+["scripts","几个维护小脚本",["link-skills.sh","list-skills.sh","check-frontmatter.mjs","sync-plugin-version.mjs"]],
+["README.md","仓库门面，就是下面那块"],
+["AGENTS.md","给 AI 助手看的仓库规矩"],
+["GLOSSARY.md","项目里的叫法词典"],
+["SCOPE.md","这仓库收什么、不收什么"],
+["CONTRIBUTING.md","想提建议或报 bug 先看它"],
+["LICENSE","MIT 许可证"],
+["package.json","包信息和维护命令"]
+];
+var filesEl=document.getElementById("files");
+FILES.forEach(function(f){
+  var row=document.createElement("div"); row.className="frow";
+  var isDir=!!f[2];
+  row.innerHTML='<span class="ic">'+(isDir?"📁":"📄")+'</span><span class="fn'+(isDir?" dir":"")+'">'+f[0]+'</span><span class="note">'+f[1]+'</span>'+(isDir?'<span class="arr">›</span>':"");
+  filesEl.appendChild(row);
+  if(isDir){
+    var kids=document.createElement("div"); kids.className="fkids";
+    f[2].forEach(function(k){ var kr=document.createElement("div"); kr.className="frow"; kr.innerHTML='<span class="ic">📄</span><span class="fn">'+k+'</span>'; kids.appendChild(kr); });
+    filesEl.appendChild(kids);
+    row.onclick=function(){ var open=row.classList.toggle("open"); kids.style.maxHeight=open?(kids.scrollHeight+"px"):"0"; };
+  }
+});
+function invZh(i){ return i==="user"?"你手动喊它":i==="model"?"你或 AI 都能触发":"看情况"; }
+var rs=document.getElementById("readmeSkills");
+CATS.forEach(function(c){
+  var d=document.createElement("details");
+  var items=DATA.filter(function(s){return s.cat===c.key;});
+  var html="<summary>"+c.zh+" "+c.key+"（"+c.note+"）</summary>";
+  items.forEach(function(s){ html+="<details><summary><code>/"+s.name+"</code> · "+invZh(s.inv)+"</summary><div class=\"inner\">"+s.desc+"<br><br>这么喊它：<code>"+s.ex+"</code></div></details>"; });
+  d.innerHTML=html; rs.appendChild(d);
+});
 var cat="all", inv="all", q="";
 var catsEl=document.getElementById("cats"), invsEl=document.getElementById("invs"), listEl=document.getElementById("list");
 function mkBtn(parent,label,val,group,color){
-  var b=document.createElement("button"); b.textContent=label; b.dataset.v=val;
-  if(val==="all") b.classList.add("on"), b.style.background="#2f81f7";
+  var b=document.createElement("button"); b.textContent=label;
+  if(val==="all"){ b.classList.add("on"); b.style.background="#2f81f7"; }
   b.onclick=function(){
     parent.querySelectorAll("button").forEach(function(x){x.classList.remove("on");x.style.background="";});
     b.classList.add("on"); b.style.background=color||"#2f81f7";
@@ -75,7 +229,10 @@ mkBtn(invsEl,"你手动喊它","user","inv","#b45309");
 mkBtn(invsEl,"你或 AI 都能触发","model","inv","#0f766e");
 document.getElementById("q").addEventListener("input",function(e){ q=e.target.value.trim().toLowerCase(); render(); });
 function catOf(k){ return CATS.filter(function(c){return c.key===k;})[0]; }
-function invZh(i){ return i==="user"?"你手动喊它":i==="model"?"你或 AI 都能触发":"看情况"; }
+function copyText(t,btn){
+  function done(){ var old=btn.textContent; btn.textContent="已复制"; btn.classList.add("ok"); setTimeout(function(){btn.textContent=old;btn.classList.remove("ok");},1200); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done,done); } else { done(); }
+}
 function render(){
   var rows=DATA.filter(function(s){
     return (cat==="all"||s.cat===cat)&&(inv==="all"||s.inv===inv)&&(!q||(s.name+" "+s.desc).toLowerCase().indexOf(q)>-1);
@@ -88,17 +245,18 @@ function render(){
       +'<div class="body"><div>'+s.desc+'<br><br>这么喊它：<code>'+s.ex+'</code><button class="copy">复制</button></div></div>';
     row.querySelector(".head").onclick=function(){ row.classList.toggle("open"); };
     var cp=row.querySelector(".copy");
-    cp.onclick=function(ev){ ev.stopPropagation();
-      function done(){ cp.textContent="已复制"; cp.classList.add("ok"); setTimeout(function(){cp.textContent="复制";cp.classList.remove("ok");},1200); }
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(s.ex).then(done,done); } else { done(); }
-    };
+    cp.onclick=function(ev){ ev.stopPropagation(); copyText(s.ex,cp); };
     listEl.appendChild(row);
   });
   if(!rows.length) listEl.innerHTML='<p class="count">没找到，换个词试试。</p>';
 }
 render();
+var codeBtn=document.getElementById("codeBtn"), cloneBox=document.getElementById("cloneBox");
+codeBtn.onclick=function(ev){ ev.stopPropagation(); cloneBox.classList.toggle("show"); };
+document.addEventListener("click",function(ev){ if(!cloneBox.contains(ev.target)) cloneBox.classList.remove("show"); });
+document.getElementById("cloneCopy").onclick=function(){ copyText(document.getElementById("cloneUrl").value,this); };
 var names=["/grill-me","/tdd","/diagnosing-bugs","/code-review","/handoff","/research","/prototype","/wayfinder"], ri=0, rot=document.getElementById("rot");
-setInterval(function(){ rot.style.opacity=0; setTimeout(function(){ ri=(ri+1)%names.length; rot.textContent=names[ri]; rot.style.opacity=1; },360); },2100);
+setInterval(function(){ rot.style.opacity=0; setTimeout(function(){ ri=(ri+1)%names.length; rot.innerHTML=names[ri]+' <span class="cursor">▌</span>'; rot.style.opacity=1; },360); },2100);
 </script>
 </body>
 </html>
