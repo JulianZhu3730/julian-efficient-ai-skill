@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Julian-高效AI-skill">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0f172a"><animate attributeName="stop-color" values="#0f172a;#1e3a8a;#0f172a" dur="8s" repeatCount="indefinite"/></stop>
+<stop offset="0.55" stop-color="#1d4ed8"><animate attributeName="stop-color" values="#1d4ed8;#7c3aed;#1d4ed8" dur="8s" repeatCount="indefinite"/></stop>
+<stop offset="1" stop-color="#0f766e"><animate attributeName="stop-color" values="#0f766e;#2563eb;#0f766e" dur="8s" repeatCount="indefinite"/></stop>
+</linearGradient>
+</defs>
+<rect width="1200" height="300" rx="18" fill="url(#g)"/>
+<circle cx="1050" cy="55" r="90" fill="#ffffff" opacity="0.07"><animate attributeName="r" values="80;105;80" dur="6s" repeatCount="indefinite"/></circle>
+<circle cx="120" cy="265" r="70" fill="#ffffff" opacity="0.06"><animate attributeName="r" values="60;82;60" dur="7s" repeatCount="indefinite"/></circle>
+<text x="600" y="56" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" letter-spacing="3" fill="#bfdbfe">julian-efficient-ai-skill</text>
+<text x="600" y="118" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="44" font-weight="800" fill="#ffffff">让 AI 先问清、再动手，写出能跑、不烂尾的代码</text>
+<text x="600" y="158" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="24" fill="#dbeafe">39 个小技能，干活前先想清楚，干完自己审一遍</text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/grill-me<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.000;0.020;0.105;0.125;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/tdd<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.125;0.145;0.230;0.250;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/diagnosing-bugs<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.250;0.270;0.355;0.375;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/code-review<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.375;0.395;0.480;0.500;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/handoff<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.500;0.520;0.605;0.625;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/research<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.625;0.645;0.730;0.750;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/prototype<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.750;0.770;0.855;0.875;1" dur="16s" repeatCount="indefinite"/></text>
+<text x="600" y="205" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="34" fill="#93c5fd" opacity="0">/wayfinder<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.875;0.895;0.980;1.000;1" dur="16s" repeatCount="indefinite"/></text>
+
+<rect x="585" y="222" width="30" height="5" rx="2" fill="#facc15"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+</svg>
