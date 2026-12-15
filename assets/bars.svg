@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="282" viewBox="0 0 960 282" role="img" aria-label="39 个技能的分类：工程开发 20，日常效率 7，杂项 3，还没做完 9">
+<rect width="960" height="282" rx="14" fill="#0d1117"/>
+<rect x="1" y="1" width="958" height="280" rx="13" fill="none" stroke="#30363d"/>
+<text x="24" y="58" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#e6edf3">工程开发</text>
+<text x="24" y="82" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8b949e">engineering</text>
+<rect x="268" y="34" width="540" height="34" rx="9" fill="#21262d"/>
+<rect x="268" y="34" width="540" height="34" rx="9" fill="#2563eb">
+<animate attributeName="width" values="0;540" keyTimes="0;1" dur="1.4s" begin="0.15s" fill="freeze" calcMode="spline" keySplines="0.22 0.8 0.3 1"/>
+</rect>
+<circle cx="808" cy="51" r="5" fill="#ffffff" opacity="0">
+<animate attributeName="opacity" values="0;0.9;0.25;0.9" keyTimes="0;0.25;0.6;1" dur="2.4s" begin="1.40s" repeatCount="indefinite"/>
+</circle>
+<text x="830" y="61" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#2563eb" opacity="0">20<animate attributeName="opacity" values="0;1" dur="0.5s" begin="0.90s" fill="freeze"/></text>
+<text x="24" y="120" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#e6edf3">日常效率</text>
+<text x="24" y="144" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8b949e">productivity</text>
+<rect x="268" y="96" width="540" height="34" rx="9" fill="#21262d"/>
+<rect x="268" y="96" width="189" height="34" rx="9" fill="#16a34a">
+<animate attributeName="width" values="0;189" keyTimes="0;1" dur="1.4s" begin="0.37s" fill="freeze" calcMode="spline" keySplines="0.22 0.8 0.3 1"/>
+</rect>
+<circle cx="457" cy="113" r="5" fill="#ffffff" opacity="0">
+<animate attributeName="opacity" values="0;0.9;0.25;0.9" keyTimes="0;0.25;0.6;1" dur="2.4s" begin="1.62s" repeatCount="indefinite"/>
+</circle>
+<text x="830" y="123" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#16a34a" opacity="0">7<animate attributeName="opacity" values="0;1" dur="0.5s" begin="1.12s" fill="freeze"/></text>
+<text x="24" y="182" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#e6edf3">杂项</text>
+<text x="24" y="206" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8b949e">misc</text>
+<rect x="268" y="158" width="540" height="34" rx="9" fill="#21262d"/>
+<rect x="268" y="158" width="81" height="34" rx="9" fill="#ea580c">
+<animate attributeName="width" values="0;81" keyTimes="0;1" dur="1.4s" begin="0.59s" fill="freeze" calcMode="spline" keySplines="0.22 0.8 0.3 1"/>
+</rect>
+<circle cx="349" cy="175" r="5" fill="#ffffff" opacity="0">
+<animate attributeName="opacity" values="0;0.9;0.25;0.9" keyTimes="0;0.25;0.6;1" dur="2.4s" begin="1.84s" repeatCount="indefinite"/>
+</circle>
+<text x="830" y="185" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#ea580c" opacity="0">3<animate attributeName="opacity" values="0;1" dur="0.5s" begin="1.34s" fill="freeze"/></text>
+<text x="24" y="244" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="27" font-weight="700" fill="#e6edf3">还没做完</text>
+<text x="24" y="268" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" fill="#8b949e">in-progress</text>
+<rect x="268" y="220" width="540" height="34" rx="9" fill="#21262d"/>
+<rect x="268" y="220" width="243" height="34" rx="9" fill="#9333ea">
+<animate attributeName="width" values="0;243" keyTimes="0;1" dur="1.4s" begin="0.81s" fill="freeze" calcMode="spline" keySplines="0.22 0.8 0.3 1"/>
+</rect>
+<circle cx="511" cy="237" r="5" fill="#ffffff" opacity="0">
+<animate attributeName="opacity" values="0;0.9;0.25;0.9" keyTimes="0;0.25;0.6;1" dur="2.4s" begin="2.06s" repeatCount="indefinite"/>
+</circle>
+<text x="830" y="247" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="800" fill="#9333ea" opacity="0">9<animate attributeName="opacity" values="0;1" dur="0.5s" begin="1.56s" fill="freeze"/></text>
+</svg>

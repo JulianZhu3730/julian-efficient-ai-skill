@@ -1,5 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="Julian-高效AI-skill" width="100%"></p>
 
+<p align="center"><img src="assets/typing.svg" alt="这么喊它：/grill-me 先盘问我一轮，/tdd 先写测试再写代码，/code-review 帮我审一遍，/ask-julian 我该用哪个？" width="100%"></p>
+
 <p align="center"><img src="assets/badge-skills.svg" alt="julian-efficient-ai-skill 39"> <img src="assets/badge-engineering.svg" alt="engineering 20"> <img src="assets/badge-productivity.svg" alt="productivity 7"> <img src="assets/badge-misc.svg" alt="misc 3"> <img src="assets/badge-in-progress.svg" alt="in-progress 9"></p>
 
 > ### 👉 [点这里看动效版：能搜、能筛、点开有动画](https://julianzhu3730.github.io/julian-efficient-ai-skill/)
@@ -19,6 +21,8 @@
 
 调用分两种，记住就行：**你手动喊的**（敲 `/技能名`，负责带节奏）和**你或 AI 都能触发的**（装着干活的本事）。前者可以喊后者，反过来不行。
 
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
 ## 怎么装
 
 两种装法，**选一种就行，两个都装每个技能会出现两遍**：
@@ -28,7 +32,11 @@
 
 装完在每个仓库里跑一次 `/setup-skills`，告诉它任务单放哪、标签怎么打、文档存哪。就这一次，之后开干。
 
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
 ## 都有啥（点开看）
+
+<p align="center"><img src="assets/bars.svg" alt="39 个技能的分类：工程开发 20，日常效率 7，杂项 3，还没做完 9" width="100%"></p>
 
 <details>
 <summary><b>工程开发 engineering</b>（真写代码时用的那套，20 个）</summary>
@@ -400,6 +408,8 @@ PR 说明怎么写才让人一眼看懂：改了啥、前后对比、合并有�
 </details>
 
 </details>
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
 ## 说句实在的
 
