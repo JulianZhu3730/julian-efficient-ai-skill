@@ -2,9 +2,7 @@
 
 <p align="center"><img src="assets/badge-skills.svg" alt="julian-efficient-ai-skill 39"> <img src="assets/badge-engineering.svg" alt="engineering 20"> <img src="assets/badge-productivity.svg" alt="productivity 7"> <img src="assets/badge-misc.svg" alt="misc 3"> <img src="assets/badge-in-progress.svg" alt="in-progress 9"></p>
 
-<!-- TODO 上传后把下面这行的链接换成 Pages 地址：https://JulianZhu3730.github.io/julian-efficient-ai-skill/ -->
-
-> ### 👉 [点这里看动效版：能搜、能筛、点开有动画](docs/)
+> ### 👉 [点这里看动效版：能搜、能筛、点开有动画](https://julianzhu3730.github.io/julian-efficient-ai-skill/)
 
 # Julian-高效AI-skill
 
