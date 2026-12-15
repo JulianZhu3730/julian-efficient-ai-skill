@@ -87,8 +87,9 @@ code{background:rgba(110,118,129,.25);border-radius:6px;padding:2px 7px;font-fam
 .arrow{margin-left:auto;color:var(--mut);transition:transform .3s}
 .row.open .arrow{transform:rotate(90deg);color:var(--acc)}
 .body{max-height:0;opacity:0;overflow:hidden;transition:max-height .38s ease,opacity .3s}
-.row.open .body{max-height:240px;opacity:1}
+.row.open .body{max-height:380px;opacity:1}
 .body>div{padding:0 15px 15px;color:#c9d1d9;line-height:1.65}
+.anno{margin:0 0 8px}.anno b{color:#7ee787;font-weight:700}.fkids .annoBox{padding:10px 16px 4px 48px;color:#c9d1d9;line-height:1.65}
 .body .copy{margin-left:8px;padding:3px 10px;font-size:12px}
 .side h3{font-size:16px;margin:0 0 10px}
 .side p{color:#c9d1d9;line-height:1.7;margin:0 0 14px}
@@ -171,34 +172,202 @@ code{background:rgba(110,118,129,.25);border-radius:6px;padding:2px 7px;font-fam
 </div>
 </div>
 <script>
-var CATS=[{"key": "engineering", "zh": "工程开发", "note": "真写代码时用的那套，20 个", "color": "#2563eb"}, {"key": "productivity", "zh": "日常效率", "note": "不写代码也用得上，7 个", "color": "#16a34a"}, {"key": "misc", "zh": "杂项", "note": "顺手的小工具，3 个，不在推荐名单里", "color": "#ea580c"}, {"key": "in-progress", "zh": "还没做完", "note": "实验中的 9 个，先看看，别当正式的用", "color": "#9333ea"}], DATA=[{"name": "ask-julian", "cat": "engineering", "inv": "user", "desc": "不知道该用哪个技能、走哪条路？先问它，它帮你指路。", "ex": "/ask-julian 我想给老项目加个新功能，先干啥？"}, {"name": "grill-with-docs", "cat": "engineering", "inv": "user", "desc": "动手前先被它盘问一轮，顺手把项目里的黑话和关键决定都记下来，省得以后猜。", "ex": "/grill-with-docs 我想重构支付模块，你先问清楚再说"}, {"name": "triage", "cat": "engineering", "inv": "user", "desc": "一堆 issue 乱糟糟的？它帮你挨个分好类、标好状态，该谁处理一目了然。", "ex": "/triage 把这批新 issue 过一遍"}, {"name": "improve-codebase-architecture", "cat": "engineering", "inv": "user", "desc": "隔几天让它扫一遍代码，哪里越写越烂、哪里值得深挖，它出个图给你看，你挑一个它陪你聊透。", "ex": "/improve-codebase-architecture 扫一下这个仓库"}, {"name": "setup-skills", "cat": "engineering", "inv": "user", "desc": "每个新仓库先跑一次：告诉它你的任务单放哪、标签怎么打、文档存哪，后面就不用反复交代了。", "ex": "/setup-skills"}, {"name": "to-spec", "cat": "engineering", "inv": "user", "desc": "聊了半天想法？它直接把对话整理成一份能干活的规格，不再追问你。", "ex": "/to-spec 把刚才聊的整理成规格"}, {"name": "to-tickets", "cat": "engineering", "inv": "user", "desc": "把大活儿拆成一张张小票，谁等谁、谁先谁后都标清楚，照着干就行。", "ex": "/to-tickets 把这份规格拆成票"}, {"name": "implement", "cat": "engineering", "inv": "user", "desc": "拿着规格或小票直接开干：先写测试再写代码，最后自己审一遍才提交。", "ex": "/implement 干这张票"}, {"name": "implement-spec", "cat": "engineering", "inv": "user", "desc": "整份规格一次干完：拆成任务图，多路并行推进，最后合并收尾。", "ex": "/implement-spec 按这份规格全做完"}, {"name": "wayfinder", "cat": "engineering", "inv": "user", "desc": "活儿大到一眼看不到头？它先画张地图，把要拍板的点一个个列出来，逐个解决。", "ex": "/wayfinder 这个大项目先帮我摸清路"}, {"name": "retro", "cat": "engineering", "inv": "user", "desc": "干完一轮复盘一下：哪里别扭、哪里能改，按严重程度排好给你。", "ex": "/retro 复盘一下这周的开发"}, {"name": "prototype", "cat": "engineering", "inv": "model", "desc": "拿不准的设计先做个一次性小样看看：要么单页验证逻辑，要么几个界面版本来回切换比。", "ex": "先做个原型看看这个交互行不行"}, {"name": "diagnosing-bugs", "cat": "engineering", "inv": "model", "desc": "查 bug 不靠猜：先复现、再缩小范围、提假设、验证，一步步来。", "ex": "这个 bug 老复现，帮我系统查一下"}, {"name": "research", "cat": "engineering", "inv": "model", "desc": "要查资料时它去翻靠谱的一手来源，整理成带出处的笔记，你不用盯着。", "ex": "帮我调研一下这个方案，写成带出处的笔记"}, {"name": "tdd", "cat": "engineering", "inv": "model", "desc": "先写个会失败的测试，再写代码让它过，然后收拾干净。一小步一小步来，不贪多。", "ex": "用 TDD 做这个功能"}, {"name": "domain-modeling", "cat": "engineering", "inv": "model", "desc": "把项目里的概念和叫法捋顺：同一个东西别有三个名字，边界情况提前想清楚。", "ex": "帮我把这几个概念的定义对齐"}, {"name": "codebase-design", "cat": "engineering", "inv": "model", "desc": "教它怎么把模块做「深」：外面接口简单，里面把复杂事都包住，以后好改。", "ex": "这个模块该怎么拆才不烂"}, {"name": "code-review", "cat": "engineering", "inv": "model", "desc": "审代码分两路并行：一条看写得规不规范，一条看做的是不是你要的，互不干扰。", "ex": "审一下这次改动"}, {"name": "pr", "cat": "engineering", "inv": "model", "desc": "PR 说明怎么写才让人一眼看懂：改了啥、前后对比、合并有多危险，都说清。", "ex": "帮我写这个 PR 的说明"}, {"name": "wizard", "cat": "engineering", "inv": "model", "desc": "有些步骤只能人来做（开账号、填密钥、点后台），它生成个向导一步步带你走。", "ex": "给我个向导，带我把 CI 密钥配好"}, {"name": "grill-me", "cat": "productivity", "inv": "user", "desc": "不写代码也能用：有个计划或想法，先被它盘问到每个角落都想清楚。", "ex": "/grill-me 我想做个新产品，你盘问我"}, {"name": "handoff", "cat": "productivity", "inv": "user", "desc": "聊到一半要换人或换会话？它把上下文压成交接文档，下一个接着干不丢事。", "ex": "/handoff 整理一份交接"}, {"name": "teach", "cat": "productivity", "inv": "user", "desc": "想学个新东西，它分多次慢慢教，当前文件夹就是你的练习本，进度都记着。", "ex": "/teach 教我 Rust 基础"}, {"name": "to-questionnaire", "cat": "productivity", "inv": "user", "desc": "有个决定你自己拍不了？它做成一份问卷发给能拍板的人，对方有空慢慢填。", "ex": "/to-questionnaire 把这个决定做成问卷"}, {"name": "wait-what", "cat": "productivity", "inv": "user", "desc": "它说的话你没听懂？敲这个，它换成大白话、按你熟悉的叫法重新讲。", "ex": "/wait-what"}, {"name": "grilling", "cat": "productivity", "inv": "model", "desc": "盘问的底层本事：好几个技能都靠它把问题问透，你也可以直接让它用。", "ex": "先盘问我，把需求问透"}, {"name": "writing-for-agents", "cat": "productivity", "inv": "model", "desc": "给 AI 写文档有讲究：技能说明、项目规则怎么写它才真看得懂，这里有门道。", "ex": "帮我把这份技能说明改得让 AI 看得懂"}, {"name": "git-guardrails-claude-code", "cat": "misc", "inv": "na", "desc": "给 Claude Code 加道护栏，危险的 git 操作先拦一下，防手滑。", "ex": "给这个项目加上 git 护栏"}, {"name": "migrate-to-shoehorn", "cat": "misc", "inv": "na", "desc": "把测试里的类型硬转写法换成 shoehorn，测试代码干净点。", "ex": "把测试里的 as 断言迁到 shoehorn"}, {"name": "scaffold-exercises", "cat": "misc", "inv": "na", "desc": "搭练习题的架子：题目、答案、说明的目录结构一次生成。", "ex": "帮我搭一套练习题结构"}, {"name": "chief-of-staff", "cat": "in-progress", "inv": "na", "desc": "还没做完的：想当你的参谋长，帮你盯着一堆事、排优先级。", "ex": "（未完成，先别用）"}, {"name": "claude-handoff", "cat": "in-progress", "inv": "na", "desc": "还没做完的：Claude 会话之间的交接，思路和 handoff 接近。", "ex": "（未完成，先别用）"}, {"name": "loop-me", "cat": "in-progress", "inv": "na", "desc": "还没做完的：让它循环盯着某件事、反复推进的实验。", "ex": "（未完成，先别用）"}, {"name": "perfect-docs", "cat": "in-progress", "inv": "na", "desc": "还没做完的：把文档打磨到挑不出毛病的实验。", "ex": "（未完成，先别用）"}, {"name": "setup-ts-deep-modules", "cat": "in-progress", "inv": "na", "desc": "还没做完的：给 TypeScript 项目搭深模块结构的配置。", "ex": "（未完成，先别用）"}, {"name": "software-factory", "cat": "in-progress", "inv": "na", "desc": "还没做完的：把开发流程做成流水线工厂的实验。", "ex": "（未完成，先别用）"}, {"name": "writing-beats", "cat": "in-progress", "inv": "na", "desc": "还没做完的：写作时把节奏和拍子排好的实验。", "ex": "（未完成，先别用）"}, {"name": "writing-fragments", "cat": "in-progress", "inv": "na", "desc": "还没做完的：把零碎想法拼成文章的实验。", "ex": "（未完成，先别用）"}, {"name": "writing-shape", "cat": "in-progress", "inv": "na", "desc": "还没做完的：先定文章的形状结构再填内容的实验。", "ex": "（未完成，先别用）"}];
+var CATS=[{"key": "engineering", "zh": "工程开发", "note": "真写代码时用的那套，20 个", "color": "#2563eb"}, {"key": "productivity", "zh": "日常效率", "note": "不写代码也用得上，7 个", "color": "#16a34a"}, {"key": "misc", "zh": "杂项", "note": "顺手的小工具，3 个，不在推荐名单里", "color": "#ea580c"}, {"key": "in-progress", "zh": "还没做完", "note": "实验中的 9 个，先看看，别当正式的用", "color": "#9333ea"}], DATA=[{"name": "ask-julian", "cat": "engineering", "inv": "user", "desc": "不知道用哪个技能时先问它，它帮你指路，告诉你走哪条流程。", "ex": "/ask-julian 我想给老项目加个新功能，先干啥？", "when": "手里有个活儿，但不知道该先盘问、先拆票还是直接干的时候。"}, {"name": "grill-with-docs", "cat": "engineering", "inv": "user", "desc": "动手前先盘问你一轮，边问边把项目黑话记进词典、关键决定记成文档。", "ex": "/grill-with-docs 我想重构支付模块，你先问清楚再说", "when": "要做新功能或重构，怕需求没想清、术语又对不齐的时候。"}, {"name": "triage", "cat": "engineering", "inv": "user", "desc": "把 issue 和外部 PR 按状态一步步推进：分类、核实、该盘问的盘问，最后写成能直接开干的简报。", "ex": "/triage 把这批新 issue 过一遍", "when": "积了一堆新 issue，不知道哪些是真问题、哪些能直接派活的时候。"}, {"name": "improve-codebase-architecture", "cat": "engineering", "inv": "user", "desc": "扫一遍代码，找哪里模块太浅、越写越烂，出个可视化报告，你挑一个它陪你聊透。", "ex": "/improve-codebase-architecture 扫一下这个仓库", "when": "隔段时间想收拾代码，又不知道先动哪块的时候。"}, {"name": "setup-skills", "cat": "engineering", "inv": "user", "desc": "给仓库做一次配置：任务单放哪、标签怎么打、文档存哪，配好后面不用反复交代。", "ex": "/setup-skills", "when": "每个新仓库第一次用这套技能之前，跑一次就够。"}, {"name": "to-spec", "cat": "engineering", "inv": "user", "desc": "把聊过的内容直接整理成规格发到任务单里，不再追问你。", "ex": "/to-spec 把刚才聊的整理成规格", "when": "想法已经聊透了，只差落成一份能干活的文档的时候。"}, {"name": "to-tickets", "cat": "engineering", "inv": "user", "desc": "把计划拆成一张张能独立干完的小票，谁等谁都标清楚。", "ex": "/to-tickets 把这份规格拆成票", "when": "规格有了，准备派活或自己一张张干的时候。"}, {"name": "implement", "cat": "engineering", "inv": "user", "desc": "拿着规格或小票直接开干，能用 TDD 的地方先写测试，干完自己审一遍。", "ex": "/implement 干这张票", "when": "票已经拆好，轮到真正写代码的时候。"}, {"name": "implement-spec", "cat": "engineering", "inv": "user", "desc": "整份规格一次干完：所有小票推进到同一条集成分支上收尾。", "ex": "/implement-spec 按这份规格全做完", "when": "规格和小票都齐了，想一口气全做完的时候。"}, {"name": "wayfinder", "cat": "engineering", "inv": "user", "desc": "活儿大到看不到头时，先画张地图，把要拍板的点列成票，一个个解决。", "ex": "/wayfinder 这个大项目先帮我摸清路", "when": "一个会话装不下的大项目，路还看不清的时候。"}, {"name": "retro", "cat": "engineering", "inv": "user", "desc": "复盘一次开发会话，看看环境哪里别扭、规矩哪里该改，免得下次再踩。", "ex": "/retro 复盘一下这周的开发", "when": "干完一轮活，觉得 AI 老在同一个地方犯错的时候。"}, {"name": "prototype", "cat": "engineering", "inv": "model", "desc": "做个一次性小样回答设计问题：要么验证逻辑顺不顺，要么几个界面版本来回比。", "ex": "先做个原型看看这个交互行不行", "when": "拿不准状态怎么设计、界面长啥样，空想没用的时候。"}, {"name": "diagnosing-bugs", "cat": "engineering", "inv": "model", "desc": "查硬 bug 和性能退化有固定流程：先复现、再缩小、提假设、验证，不靠猜。", "ex": "这个 bug 老复现，帮我系统查一下", "when": "东西坏了、报错了、变慢了，而且一眼看不出原因的时候。"}, {"name": "research", "cat": "engineering", "inv": "model", "desc": "派个后台助手去翻一手来源（官方文档、源码），整理成带出处的笔记，你不用盯着。", "ex": "帮我调研一下这个方案，写成带出处的笔记", "when": "要查 API 事实或调研方案，手头还有别的活的时候。"}, {"name": "tdd", "cat": "engineering", "inv": "model", "desc": "先写个会失败的测试，再写代码让它过，然后收拾干净，一小步一小步来。", "ex": "用 TDD 做这个功能", "when": "做新功能或修 bug，想先有测试兜底的时候。"}, {"name": "domain-modeling", "cat": "engineering", "inv": "model", "desc": "把项目概念和叫法捋顺，同一个东西别有三个名字，顺手维护词典和决策记录。", "ex": "帮我把这几个概念的定义对齐", "when": "聊术语聊得鸡同鸭讲，或要改词典、记重要决定的时候。"}, {"name": "codebase-design", "cat": "engineering", "inv": "model", "desc": "教它把模块做深：外面接口简单，里面把复杂事包住，还好测。", "ex": "这个模块该怎么拆才不烂", "when": "设计新模块、纠结接口怎么定、接缝放哪的时候。"}, {"name": "code-review", "cat": "engineering", "inv": "model", "desc": "审改动分两路并行：一条看合不合仓库规范，一条看做的是不是你要的。", "ex": "审一下这次改动", "when": "分支或 PR 写完了，想认真审一遍再合的时候。"}, {"name": "pr", "cat": "engineering", "inv": "model", "desc": "按模板写 PR 说明：改了啥、前后对比、合并风险，让人一眼看懂。", "ex": "帮我写这个 PR 的说明", "when": "要提 PR，说明不知道怎么写才清楚的时候。"}, {"name": "wizard", "cat": "engineering", "inv": "model", "desc": "生成个交互向导，一步步带你做只能人来做的事：开账号、填密钥、点后台。", "ex": "给我个向导，带我把 CI 密钥配好", "when": "配 CI 密钥、开通第三方服务这种 AI 代替不了的步骤。"}, {"name": "grill-me", "cat": "productivity", "inv": "user", "desc": "不写代码也能用：有个计划或想法，先被盘问到每个角落都想清楚。", "ex": "/grill-me 我想做个新产品，你盘问我", "when": "做决定前想把自己问透，怕有盲区的时候。"}, {"name": "handoff", "cat": "productivity", "inv": "user", "desc": "把当前对话压成交接文档，存到临时目录，下一个会话接着干不丢事。", "ex": "/handoff 整理一份交接", "when": "聊到一半要换会话或换人接手的时候。"}, {"name": "teach", "cat": "productivity", "inv": "user", "desc": "分多次慢慢教你一个新东西，当前文件夹就是练习本，进度都记着。", "ex": "/teach 教我 Rust 基础", "when": "想系统学个概念或技能，不是一次问完的时候。"}, {"name": "to-questionnaire", "cat": "productivity", "inv": "user", "desc": "你拍不了的决定做成问卷，交给能拍板的人慢慢填。", "ex": "/to-questionnaire 把这个决定做成问卷", "when": "关键信息在别人手里，对方又没空开会的时候。"}, {"name": "wait-what", "cat": "productivity", "inv": "user", "desc": "它说的话你没听懂，敲这个，它用大白话和你熟悉的叫法重新讲。", "ex": "/wait-what", "when": "上一条回复看懵了的时候。"}, {"name": "grilling", "cat": "productivity", "inv": "model", "desc": "盘问的底层本事：按决策树一轮轮问，直到真想清楚。好几个技能都靠它。", "ex": "先盘问我，把需求问透", "when": "想直接让它把需求或计划问透的时候。"}, {"name": "writing-for-agents", "cat": "productivity", "inv": "model", "desc": "给 AI 写文档的门道：技能说明、项目规则怎么写，它才真看得懂、照着做。", "ex": "帮我把这份技能说明改得让 AI 看得懂", "when": "写或改技能说明、AGENTS.md 这类给 AI 看的文件时。"}, {"name": "git-guardrails-claude-code", "cat": "misc", "inv": "na", "desc": "不在推荐名单。给 Claude Code 加钩子，push、reset --hard 这类危险 git 操作先拦下。", "ex": "给这个项目加上 git 护栏", "when": "怕 AI 手滑把仓库搞坏，想加道护栏的时候。"}, {"name": "migrate-to-shoehorn", "cat": "misc", "inv": "na", "desc": "不在推荐名单。把测试里的 as 类型硬转换成 shoehorn，部分测试数据也类型安全。", "ex": "把测试里的 as 断言迁到 shoehorn", "when": "测试里 as 断言太多，想清理的时候。"}, {"name": "scaffold-exercises", "cat": "misc", "inv": "na", "desc": "不在推荐名单。搭练习题目录：章节、题目、答案、讲解，结构能过检查。", "ex": "帮我搭一套练习题结构", "when": "要做一套课程练习题的时候。"}, {"name": "chief-of-staff", "cat": "in-progress", "inv": "na", "desc": "还没做完。想当参谋长：活儿派给子助手干，学到的东西记进带日期的笔记，下个会话接着用。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "claude-handoff", "cat": "in-progress", "inv": "na", "desc": "还没做完。写交接摘要，直接拉起一个后台新会话接着干。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "loop-me", "cat": "in-progress", "inv": "na", "desc": "还没做完。盘问你想建的工作流，产出循环任务的规格。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "perfect-docs", "cat": "in-progress", "inv": "na", "desc": "还没做完。拿一套标准量文档站：快速上手、教程、指南、参考各就各位，例子都对过源码。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "setup-ts-deep-modules", "cat": "in-progress", "inv": "na", "desc": "还没做完。给 TypeScript 仓库装依赖检查，让每个包只从入口文件进出，内部藏好。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "software-factory", "cat": "in-progress", "inv": "na", "desc": "还没做完。设计软件工厂的共同语言：哪些任务、哪些服务、怎么把票变成合并的代码。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "writing-beats", "cat": "in-progress", "inv": "na", "desc": "还没做完。素材已经有了，把它排成一串节奏点，拼成一篇文章。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "writing-fragments", "cat": "in-progress", "inv": "na", "desc": "还没做完。先不管结构，盘问你挖出一堆零碎素材。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}, {"name": "writing-shape", "cat": "in-progress", "inv": "na", "desc": "还没做完。素材通读一遍，先定文章形状，再一段段填。", "ex": "（未完成，先别用）", "when": "先看看思路，别当正式的用。"}];
 var FILES=[
-[".claude-plugin","插件清单，装插件时读它",["plugin.json","marketplace.json"]],
-[".github","Issue 模板这些",["ISSUE_TEMPLATE"]],
-["assets","横幅和徽章图",["banner.svg","badge-skills.svg","badge-engineering.svg","badge-productivity.svg","badge-misc.svg","badge-in-progress.svg"]],
-["docs","技能说明页，还有你正在看的这个页面",["index.html","engineering","productivity","agents"]],
-["skills","39 个技能本体都在这",["engineering（20 个）","productivity（7 个）","misc（3 个）","in-progress（9 个）","deprecated"]],
-["scripts","几个维护小脚本",["link-skills.sh","list-skills.sh","check-frontmatter.mjs","sync-plugin-version.mjs"]],
-["README.md","仓库门面，就是下面那块"],
-["AGENTS.md","给 AI 助手看的仓库规矩"],
-["GLOSSARY.md","项目里的叫法词典"],
-["SCOPE.md","这仓库收什么、不收什么"],
-["CONTRIBUTING.md","想提建议或报 bug 先看它"],
-["LICENSE","MIT 许可证"],
-["package.json","包信息和维护命令"]
+ [
+  "skills/engineering/",
+  "写代码用的 20 个技能，每个一个文件夹，里面是 SKILL.md 说明。",
+  [
+   "ask-julian",
+   "grill-with-docs",
+   "triage",
+   "improve-codebase-architecture",
+   "setup-skills",
+   "to-spec",
+   "to-tickets",
+   "implement",
+   "implement-spec",
+   "wayfinder",
+   "retro",
+   "prototype",
+   "diagnosing-bugs",
+   "research",
+   "tdd",
+   "domain-modeling",
+   "codebase-design",
+   "code-review",
+   "pr",
+   "wizard"
+  ],
+  "写代码用的 20 个技能，每个一个文件夹，里面是 SKILL.md 说明。",
+  "想改某个技能的规矩就改对应文件；其余别乱动。"
+ ],
+ [
+  "skills/productivity/",
+  "不写代码也用得上的 7 个技能，盘问、交接、教学这些。",
+  [
+   "grill-me",
+   "handoff",
+   "teach",
+   "to-questionnaire",
+   "wait-what",
+   "grilling",
+   "writing-for-agents"
+  ],
+  "不写代码也用得上的 7 个技能，盘问、交接、教学这些。",
+  "同上，改规矩改文件就行。"
+ ],
+ [
+  "skills/misc/",
+  "顺手小工具 3 个，不在推荐名单，插件里也不带。",
+  [
+   "git-guardrails-claude-code",
+   "migrate-to-shoehorn",
+   "scaffold-exercises"
+  ],
+  "顺手小工具 3 个，不在推荐名单，插件里也不带。",
+  "用得上就单独拷，不用管它。"
+ ],
+ [
+  "skills/in-progress/",
+  "还没做完的 9 个实验技能，公开是想听反馈，插件里不带。",
+  [
+   "chief-of-staff",
+   "claude-handoff",
+   "loop-me",
+   "perfect-docs",
+   "setup-ts-deep-modules",
+   "software-factory",
+   "writing-beats",
+   "writing-fragments",
+   "writing-shape"
+  ],
+  "还没做完的 9 个实验技能，公开是想听反馈，插件里不带。",
+  "看看就行，别当正式的用。"
+ ],
+ [
+  "docs/",
+  "给人看的技能说明页，还有动效页 index.html 就在这里面。",
+  [
+   "index.html",
+   "engineering",
+   "productivity",
+   "agents"
+  ],
+  "给人看的技能说明页，还有动效页 index.html 就在这里面。",
+  "想改动效页改 index.html；说明页跟着技能走。"
+ ],
+ [
+  "assets/",
+  "README 上的动画和徽章图片：横幅、打字机、分类条、分隔线。",
+  [
+   "banner.svg",
+   "typing.svg",
+   "bars.svg",
+   "divider.svg",
+   "badge-skills.svg",
+   "badge-engineering.svg",
+   "badge-productivity.svg",
+   "badge-misc.svg",
+   "badge-in-progress.svg"
+  ],
+  "README 上的动画和徽章图片：横幅、打字机、分类条、分隔线。",
+  "不用动，删了门面就没动画了。"
+ ],
+ [
+  ".claude-plugin/",
+  "插件清单，告诉 Claude Code 哪些技能打包进插件、叫什么名。",
+  [
+   "plugin.json",
+   "marketplace.json"
+  ],
+  "插件清单，告诉 Claude Code 哪些技能打包进插件、叫什么名。",
+  "加减推荐技能时才需要改这里。"
+ ],
+ [
+  "scripts/",
+  "维护脚本：查技能格式、把技能链接到本机、同步版本号。",
+  [
+   "link-skills.sh",
+   "list-skills.sh",
+   "check-frontmatter.mjs",
+   "sync-plugin-version.mjs"
+  ],
+  "维护脚本：查技能格式、把技能链接到本机、同步版本号。",
+  "平时不用跑，改完技能结构再说。"
+ ],
+ [
+  ".agents/",
+  "仓库自己的规矩和记录：安装说明、调用方式、几个重要决定。",
+  [
+   "install-block.md",
+   "invocation.md",
+   "writing-docs.md",
+   "adr"
+  ],
+  "仓库自己的规矩和记录：安装说明、调用方式、几个重要决定。",
+  "不用动，是给维护这个仓库的 AI 看的。"
+ ],
+ [
+  ".github/",
+  "GitHub 的 issue 模板，别人提问题时套格式用。",
+  [
+   "ISSUE_TEMPLATE"
+  ],
+  "GitHub 的 issue 模板，别人提问题时套格式用。",
+  "不用动。"
+ ],
+ [
+  "README.md",
+  "就是你现在看的这一页，仓库门面。",
+  null,
+  "就是你现在看的这一页，仓库门面。",
+  "想改介绍和批注就改它。"
+ ],
+ [
+  "LICENSE",
+  "MIT 许可证，说明这套东西能随便用、改、发。",
+  null,
+  "MIT 许可证，说明这套东西能随便用、改、发。",
+  "别删，留着它别人用着才踏实。"
+ ],
+ [
+  "AGENTS.md",
+  "给 AI 看的仓库规矩：技能怎么分组、改东西要注意啥。",
+  null,
+  "给 AI 看的仓库规矩：技能怎么分组、改东西要注意啥。",
+  "不用动，除非规矩变了。"
+ ],
+ [
+  "GLOSSARY.md",
+  "项目词典，统一叫法，省得 AI 和你鸡同鸭讲。",
+  null,
+  "项目词典，统一叫法，省得 AI 和你鸡同鸭讲。",
+  "有新概念就往里加。"
+ ],
+ [
+  "package.json",
+  "版本号和维护命令，插件版本跟它对齐。",
+  null,
+  "版本号和维护命令，插件版本跟它对齐。",
+  "发新版时改版本号，平时不用动。"
+ ]
 ];
 var filesEl=document.getElementById("files");
 FILES.forEach(function(f){
   var row=document.createElement("div"); row.className="frow";
   var isDir=!!f[2];
-  row.innerHTML='<span class="ic">'+(isDir?"📁":"📄")+'</span><span class="fn'+(isDir?" dir":"")+'">'+f[0]+'</span><span class="note">'+f[1]+'</span>'+(isDir?'<span class="arr">›</span>':"");
+  row.innerHTML='<span class="ic">'+(isDir?"📁":"📄")+'</span><span class="fn'+(isDir?" dir":"")+'">'+f[0]+'</span><span class="note">'+f[1]+'</span><span class="arr">›</span>';
   filesEl.appendChild(row);
+  var kids=document.createElement("div"); kids.className="fkids";
+  var anno=document.createElement("div"); anno.className="annoBox";
+  anno.innerHTML='<p class="anno"><b>【里面是啥】</b>'+f[3]+'</p><p class="anno"><b>【要不要动】</b>'+f[4]+'</p>';
+  kids.appendChild(anno);
   if(isDir){
-    var kids=document.createElement("div"); kids.className="fkids";
     f[2].forEach(function(k){ var kr=document.createElement("div"); kr.className="frow"; kr.innerHTML='<span class="ic">📄</span><span class="fn">'+k+'</span>'; kids.appendChild(kr); });
-    filesEl.appendChild(kids);
-    row.onclick=function(){ var open=row.classList.toggle("open"); kids.style.maxHeight=open?(kids.scrollHeight+"px"):"0"; };
   }
+  filesEl.appendChild(kids);
+  row.onclick=function(){ var open=row.classList.toggle("open"); kids.style.maxHeight=open?(kids.scrollHeight+"px"):"0"; };
 });
 function invZh(i){ return i==="user"?"你手动喊它":i==="model"?"你或 AI 都能触发":"看情况"; }
 var rs=document.getElementById("readmeSkills");
@@ -206,7 +375,7 @@ CATS.forEach(function(c){
   var d=document.createElement("details");
   var items=DATA.filter(function(s){return s.cat===c.key;});
   var html="<summary>"+c.zh+" "+c.key+"（"+c.note+"）</summary>";
-  items.forEach(function(s){ html+="<details><summary><code>/"+s.name+"</code> · "+invZh(s.inv)+"</summary><div class=\"inner\">"+s.desc+"<br><br>这么喊它：<code>"+s.ex+"</code></div></details>"; });
+  items.forEach(function(s){ html+="<details><summary><code>/"+s.name+"</code> · "+invZh(s.inv)+"</summary><div class=\"inner\"><p class=\"anno\"><b>【干啥的】</b>"+s.desc+"</p><p class=\"anno\"><b>【啥时候喊】</b>"+s.when+"</p><p class=\"anno\"><b>【这么喊】</b><code>"+s.ex+"</code></p></div></details>"; });
   d.innerHTML=html; rs.appendChild(d);
 });
 var cat="all", inv="all", q="";
@@ -235,14 +404,14 @@ function copyText(t,btn){
 }
 function render(){
   var rows=DATA.filter(function(s){
-    return (cat==="all"||s.cat===cat)&&(inv==="all"||s.inv===inv)&&(!q||(s.name+" "+s.desc).toLowerCase().indexOf(q)>-1);
+    return (cat==="all"||s.cat===cat)&&(inv==="all"||s.inv===inv)&&(!q||(s.name+" "+s.desc+" "+s.when+" "+s.ex).toLowerCase().indexOf(q)>-1);
   });
   document.getElementById("count").textContent="显示 "+rows.length+" / 39 个，点开看介绍";
   listEl.innerHTML="";
   rows.forEach(function(s,idx){
     var c=catOf(s.cat), row=document.createElement("section"); row.className="row"; row.style.animationDelay=(idx*35)+"ms";
     row.innerHTML='<div class="head"><span class="name">/'+s.name+'</span><span class="tag" style="background:'+c.color+'">'+c.zh+'</span><span class="tag inv">'+invZh(s.inv)+'</span><span class="arrow">›</span></div>'
-      +'<div class="body"><div>'+s.desc+'<br><br>这么喊它：<code>'+s.ex+'</code><button class="copy">复制</button></div></div>';
+      +'<div class="body"><div><p class="anno"><b>【干啥的】</b>'+s.desc+'</p><p class="anno"><b>【啥时候喊】</b>'+s.when+'</p><p class="anno"><b>【这么喊】</b><code>'+s.ex+'</code><button class="copy">复制</button></p></div></div>';
     row.querySelector(".head").onclick=function(){ row.classList.toggle("open"); };
     var cp=row.querySelector(".copy");
     cp.onclick=function(ev){ ev.stopPropagation(); copyText(s.ex,cp); };
